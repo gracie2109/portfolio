@@ -5,12 +5,14 @@ import RevealText from "../animation/RevealText";
 import AnimatedName from "../animation/AnimatedName";
 import { useTranslation } from "react-i18next";
 import RedoAnimText from "../animation/TypeText";
+import CvDownloadMenu from "../ui/CvDownloadMenu";
+import type { CvOption } from "@/utils/resumeDownload";
 
 interface HeroProps {
-  cvUrl: string | null;
+  cvOptions: CvOption[];
 }
 
-export default function Hero({ cvUrl }: HeroProps) {
+export default function Hero({ cvOptions }: HeroProps) {
   const { t } = useTranslation();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -82,11 +84,9 @@ export default function Hero({ cvUrl }: HeroProps) {
             <span>{t("hero.btnConnect")}</span>
             <span className="btn-arrow">→</span>
           </a>
-          {cvUrl && (
-            <a className="btn-outline" href={cvUrl}>
-              <span>{t("hero.btnCv")}</span>
-            </a>
-          )}
+          <CvDownloadMenu options={cvOptions} triggerClassName="btn-outline">
+            <span>{t("hero.btnCv")}</span>
+          </CvDownloadMenu>
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ import Resume from "@/components/sections/Resume";
 import Footer from "@/components/sections/Footer";
 import { getPublicData } from "@/services/publicDataServer";
 import type { ResumeRow } from "@/services/resumeService";
-import { getCvDownloadUrl } from "@/utils/resumeDownload";
+import { getCvOptions } from "@/utils/resumeDownload";
 
 interface ContactLink {
   id: string;
@@ -26,13 +26,13 @@ export default async function Home() {
     // A missing CV only hides the download buttons, it must not break the page.
     getPublicData<ResumeRow>("resume", { orderBy: "name" }).catch(() => []),
   ]);
-  const cvUrl = getCvDownloadUrl(resumes);
+  const cvOptions = getCvOptions(resumes);
 
   return (
     <PageShell>
-      <Navbar cvUrl={cvUrl} />
+      <Navbar cvOptions={cvOptions} />
       <main>
-        <Hero cvUrl={cvUrl} />
+        <Hero cvOptions={cvOptions} />
         <About />
         <Skills />
         <Experience />

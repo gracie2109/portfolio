@@ -209,6 +209,61 @@ html {
   box-shadow: 0 8px 30px var(--accent-glow);
 }
 
+/* ─── CV Download Menu ─── */
+.cv-menu {
+  position: relative;
+}
+
+button.nav-cv {
+  border: none;
+  font-family: inherit;
+}
+
+button.btn-outline {
+  font: inherit;
+}
+
+.cv-menu-list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 102;
+}
+
+.cv-menu-list--center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cv-menu-list--end {
+  right: 0;
+}
+
+.cv-menu-item {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.cv-menu-item:hover,
+.cv-menu-item:focus-visible {
+  color: var(--accent);
+  background: rgba(147, 130, 255, 0.12);
+}
+
 /* ─── Nav Right ─── */
 .nav-right {
   display: flex;
@@ -491,6 +546,8 @@ html {
 }
 
 .hero-cta {
+  position: relative;
+  z-index: 2;
   display: flex;
   gap: 1.2rem;
   justify-content: center;

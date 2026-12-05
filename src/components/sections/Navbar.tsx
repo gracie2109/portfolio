@@ -3,6 +3,8 @@
 import { useState, useEffect, useMemo, memo, useCallback, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import { useTranslation } from "react-i18next";
+import CvDownloadMenu from "../ui/CvDownloadMenu";
+import type { CvOption } from "@/utils/resumeDownload";
 
 const DotLottieReact = dynamic(
   () => import("@lottiefiles/dotlottie-react").then((mod) => mod.DotLottieReact),
@@ -96,7 +98,7 @@ const NavLink = memo(({ navKey, label, isActive, index, onClick }: NavLinkProps)
 
 NavLink.displayName = "NavLink";
 
-export default function Navbar({ cvUrl }: { cvUrl: string | null }) {
+export default function Navbar({ cvOptions }: { cvOptions: CvOption[] }) {
   const { t } = useTranslation();
   const activeSection = useActiveSection();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -135,12 +137,10 @@ export default function Navbar({ cvUrl }: { cvUrl: string | null }) {
 
       <div className="nav-right">
         <NavClock />
-        {cvUrl && (
-          <a className="nav-cv" href={cvUrl}>
-            <span aria-hidden="true">↓ </span>
-            {t("nav.downloadCv")}
-          </a>
-        )}
+        <CvDownloadMenu options={cvOptions} triggerClassName="nav-cv" align="end">
+          <span aria-hidden="true">↓ </span>
+          {t("nav.downloadCv")}
+        </CvDownloadMenu>
         <button
           type="button"
           className={`nav-toggle ${isMenuOpen ? "nav-toggle--open" : ""}`}
