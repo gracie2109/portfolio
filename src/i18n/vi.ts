@@ -8,16 +8,17 @@ const vi = {
     projects: "Dự án",
     experience: "Kinh nghiệm",
     contact: "Liên hệ",
-    resume: "Hồ sơ năng lực"
+    resume: "Hồ sơ năng lực",
+    downloadCv: "Tải CV"
   },
   hero: {
-    badge: "Online 24/24",
+    role: "Frontend Developer · React, Next.js, Vue",
     greeting: "Xin chào, tôi là",
-    name: "Phuongthao Trinh",
+    name: "Trịnh Phương Thảo",
     subtitle: "Tôi biến những ý tưởng mơ hồ thành {accent} — nơi thẩm mỹ và hiệu suất không phải đánh đổi, mà song hành",
     subtitleAccent: "sản phẩm số sống động",
     btnConnect: "Kết nối ngay",
-    btnWork: "Xem dự án",
+    btnCv: "Tải CV",
     scrollHint: "Cuộn để khám phá",
   },
   marquee: "LẬP TRÌNH VIÊN SÁNG TẠO • UI/UX • FULL STACK • PIXEL PERFECT • HIỆU SUẤT CAO • ",
@@ -25,15 +26,9 @@ const vi = {
     tag: "// GIỚI THIỆU",
     heading: "Biến ý tưởng thành {accent}",
     headingAccent: "hiện thực",
-    text1: "{{exp}} năm làm frontend/fullstack, đủ lâu để biết một sản phẩm tốt không nằm ở việc chạy được, mà ở việc người dùng không phải nghĩ ngợi gì khi dùng nó.",
-    text2: "Tôi thích code rõ ràng và những chi tiết nhỏ ít ai để ý — animation đúng nhịp, load nhanh, không có gì bất ngờ khó chịu. Làm được vậy khó hơn nhìn có vẻ, và tôi thấy vui khi làm đúng.",
-    text3: "Từ giao diện đến cách hệ thống vận hành phía sau, tôi cố giữ mọi thứ gọn và dễ hiểu — cho người dùng, và cho cả người sẽ đọc lại code này sau này.",
-    stats: [
-      { num: "20+", label: "Dự án hoàn thành" },
-      { num: "30+", label: "Khách hàng hài lòng" },
-      { num: "3+", label: "Năm kinh nghiệm" },
-      { num: "∞", label: "Cà phê đã uống" },
-    ],
+    text1: "Với tôi, một sản phẩm tốt không chỉ chạy được, mà còn phải để người dùng dùng một cách tự nhiên, không cần dừng lại suy nghĩ.",
+    text2: "Là Frontend Developer làm việc chủ yếu với React, Next.js và Vue, tôi chú ý đến những chi tiết tạo nên trải nghiệm: tốc độ tải nhanh, phản hồi mượt, animation đúng nhịp.",
+    text3: "Từ giao diện đến hệ thống phía sau, tôi giữ mọi thứ gọn và rõ ràng: dễ dùng cho người dùng, dễ đọc cho người bảo trì sau này.",
   },
   skills: {
     tag: "// KỸ NĂNG",
@@ -124,7 +119,7 @@ const vi = {
     ],
   },
   footer: {
-    line1: "Powered by Gracie Phương Thảo",
+    line1: "Powered by Trịnh Phương Thảo (Gracie)",
   },
 };
 

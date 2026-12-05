@@ -96,7 +96,7 @@ const NavLink = memo(({ navKey, label, isActive, index, onClick }: NavLinkProps)
 
 NavLink.displayName = "NavLink";
 
-export default function Navbar() {
+export default function Navbar({ cvUrl }: { cvUrl: string | null }) {
   const { t } = useTranslation();
   const activeSection = useActiveSection();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -135,6 +135,12 @@ export default function Navbar() {
 
       <div className="nav-right">
         <NavClock />
+        {cvUrl && (
+          <a className="nav-cv" href={cvUrl}>
+            <span aria-hidden="true">↓ </span>
+            {t("nav.downloadCv")}
+          </a>
+        )}
         <button
           type="button"
           className={`nav-toggle ${isMenuOpen ? "nav-toggle--open" : ""}`}

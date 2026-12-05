@@ -28,9 +28,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
-const SITE_TITLE = "Gracie | Portfolio | Creative Developer";
+const SITE_TITLE = "Trịnh Phương Thảo (Gracie) | Frontend Developer";
 const SITE_DESCRIPTION =
-  "Portfolio của Gracie — Creative Developer. Khám phá dự án, kỹ năng và kinh nghiệm phát triển web sáng tạo.";
+  "Portfolio của Trịnh Phương Thảo (Gracie) — Frontend Developer. Khám phá dự án, kỹ năng và kinh nghiệm phát triển web sáng tạo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    siteName: "Gracie Portfolio",
+    siteName: "Trịnh Phương Thảo Portfolio",
     locale: "vi_VN",
     type: "website",
   },
@@ -64,6 +64,8 @@ export default function RootLayout({
       lang="vi"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
+      {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before
+          React hydrates. This only silences mismatches on <body> itself. */}
       <body suppressHydrationWarning>
         <I18nProvider>{children}</I18nProvider>
         <SpeedInsights />

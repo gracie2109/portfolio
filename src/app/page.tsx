@@ -8,6 +8,8 @@ import Contact from "@/components/sections/Contact";
 import Resume from "@/components/sections/Resume";
 import Footer from "@/components/sections/Footer";
 import { getPublicData } from "@/services/publicDataServer";
+import type { ResumeRow } from "@/services/resumeService";
+import { getCvDownloadUrl } from "@/utils/resumeDownload";
 
 interface ContactLink {
   id: string;
@@ -19,13 +21,18 @@ interface ContactLink {
 }
 
 export default async function Home() {
-  const contactLinks = await getPublicData<ContactLink>("contacts");
+  const [contactLinks, resumes] = await Promise.all([
+    getPublicData<ContactLink>("contacts"),
+    // A missing CV only hides the download buttons, it must not break the page.
+    getPublicData<ResumeRow>("resume", { orderBy: "name" }).catch(() => []),
+  ]);
+  const cvUrl = getCvDownloadUrl(resumes);
 
   return (
     <PageShell>
-      <Navbar />
+      <Navbar cvUrl={cvUrl} />
       <main>
-        <Hero />
+        <Hero cvUrl={cvUrl} />
         <About />
         <Skills />
         <Experience />

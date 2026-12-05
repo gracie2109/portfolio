@@ -6,7 +6,11 @@ import AnimatedName from "../animation/AnimatedName";
 import { useTranslation } from "react-i18next";
 import RedoAnimText from "../animation/TypeText";
 
-export default function Hero() {
+interface HeroProps {
+  cvUrl: string | null;
+}
+
+export default function Hero({ cvUrl }: HeroProps) {
   const { t } = useTranslation();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -57,18 +61,17 @@ export default function Hero() {
   return (
     <section className="hero" ref={heroRef}>
       <div className="hero-content">
-        <div className="hero-badge hero-badge--enter">
-          <span className="badge-dot" /> {t("hero.badge")}
-        </div>
-
         <div className="hero-title-wrap">
           <RevealText className="hero-greeting" delay={0.1} alwaysAnimate>
             {t("hero.greeting")}
           </RevealText>
           <RevealText className="hero-greeting" delay={0.1} alwaysAnimate>
             <AnimatedName text={t("hero.name")} delay={0.2} />
-            <RedoAnimText texts={["aka GRACE"]} delay={0.3} />
+            <RedoAnimText texts={["aka Gracie"]} delay={0.3} />
           </RevealText>
+          <p className="hero-role">
+            {t("hero.role")}
+          </p>
           <RevealText className="hero-subtitle" delay={0.15} alwaysAnimate>
             {renderSubtitle()}
           </RevealText>
@@ -79,9 +82,11 @@ export default function Hero() {
             <span>{t("hero.btnConnect")}</span>
             <span className="btn-arrow">→</span>
           </a>
-          <a className="btn-outline" href="#projects">
-            <span>{t("hero.btnWork")}</span>
-          </a>
+          {cvUrl && (
+            <a className="btn-outline" href={cvUrl}>
+              <span>{t("hero.btnCv")}</span>
+            </a>
+          )}
         </div>
       </div>
     </section>
